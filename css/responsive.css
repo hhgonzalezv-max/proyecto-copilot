@@ -1,0 +1,64 @@
+/* Tablets */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2em;
+    }
+
+    nav ul {
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 0.9em;
+    }
+
+    .post-content {
+        padding: 20px;
+    }
+
+    .post-preview {
+        padding: 20px;
+    }
+}
+
+/* Móviles */
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 1.5em;
+    }
+
+    .author {
+        font-size: 0.95em;
+    }
+
+    nav ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .post-preview,
+    .post-content {
+        padding: 15px;
+    }
+
+    .post-preview h2 {
+        font-size: 1.3em;
+    }
+
+    .post-content h1 {
+        font-size: 1.8em;
+    }
+
+    .post-content h2 {
+        font-size: 1.3em;
+    }
+
+    .post-content table {
+        font-size: 0.9em;
+    }
+
+    .post-content th,
+    .post-content td {
+        padding: 8px;
+    }
+}

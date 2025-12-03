@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estilos Arquitectónicos más utilizados - Blog Técnico</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Blog Técnico de Arquitectura de Software</h1>
+            <p class="author">Por: Harold Hernan Gonzalez Vargas</p>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="post1.html">Post 1</a></li>
+                    <li><a href="post2.html">Post 2</a></li>
+                    <li><a href="post3.html">Post 3</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="post-content">
+            <a href="../index.html" class="back-link">← Volver al inicio</a>
+            
+            <h1>Estilos Arquitectónicos más utilizados</h1>
+            <p class="date">2 de diciembre de 2025</p>
+
+            <h2>Definición de Estilo Arquitectónico</h2>
+            <p>Un estilo arquitectónico es un patrón o conjunto de características que definen la estructura, organización y comportamiento de un sistema de software. Cada estilo arquitectónico tiene sus propias características, ventajas y desventajas, y es adecuado para diferentes tipos de problemas y contextos.</p>
+
+            <h2>Estilo Monolítico</h2>
+
+            <h3>Características</h3>
+            <ul>
+                <li>Todo el código se encuentra en una única aplicación.</li>
+                <li>Una base de datos compartida para toda la aplicación.</li>
+                <li>Despliegue como una unidad única.</li>
+                <li>Comunicación interna a través de llamadas de función.</li>
+            </ul>
+
+            <h3>Ventajas</h3>
+            <ul>
+                <li>Desarrollo inicial más rápido.</li>
+                <li>Pruebas más simples (el sistema completo en un lugar).</li>
+                <li>Despliegue más sencillo.</li>
+                <li>Transacciones ACID garantizadas.</li>
+            </ul>
+
+            <h3>Desventajas</h3>
+            <ul>
+                <li>Difícil de mantener conforme crece el código.</li>
+                <li>Escalabilidad limitada (debe escalarse todo el monolito).</li>
+                <li>Actualizaciones requieren redeploy completo.</li>
+                <li>Un fallo en un módulo puede derribar toda la aplicación.</li>
+            </ul>
+
+            <h2>Arquitectura en Capas (N-Capas)</h2>
+            <p>La arquitectura en capas divide el sistema en capas horizontales, donde cada capa tiene una responsabilidad específica:</p>
+            <ul>
+                <li><strong>Capa de Presentación:</strong> Interfaz de usuario.</li>
+                <li><strong>Capa de Lógica de Negocio:</strong> Reglas y procesos del negocio.</li>
+                <li><strong>Capa de Acceso a Datos:</strong> Interacción con la base de datos.</li>
+                <li><strong>Capa de Persistencia:</strong> Base de datos.</li>
+            </ul>
+
+            <h2>Arquitectura Cliente-Servidor</h2>
+            <p>Divide el sistema en dos componentes principales:</p>
+            <ul>
+                <li><strong>Cliente:</strong> Solicita servicios (puede ser una aplicación de escritorio o web).</li>
+                <li><strong>Servidor:</strong> Proporciona servicios y procesa solicitudes.</li>
+            </ul>
+            <p>La comunicación ocurre a través de protocolos como HTTP, TCP/IP, etc. Esta arquitectura es fundamental en la mayoría de aplicaciones web modernas.</p>
+
+            <h2>Arquitectura MVC (Model-View-Controller)</h2>
+            <p>Separa la aplicación en tres componentes:</p>
+            <ul>
+                <li><strong>Model:</strong> Representa la lógica de negocio y los datos.</li>
+                <li><strong>View:</strong> Presentación de los datos al usuario.</li>
+                <li><strong>Controller:</strong> Maneja las interacciones del usuario y coordina entre Model y View.</li>
+            </ul>
+            <p>Frameworks como Django, Laravel y Spring MVC implementan este patrón.</p>
+
+            <h2>Arquitectura de Microservicios</h2>
+            <p>La aplicación se divide en múltiples servicios pequeños e independientes, cada uno responsable de una función específica del negocio. Características principales:</p>
+            <ul>
+                <li>Servicios desacoplados.</li>
+                <li>Comunicación a través de APIs (REST, GraphQL, gRPC).</li>
+                <li>Pueden usar diferentes tecnologías y bases de datos.</li>
+                <li>Despliegue independiente de cada servicio.</li>
+            </ul>
+
+            <h2>Comparación entre los Estilos</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Monolítico</th>
+                        <th>Capas</th>
+                        <th>Cliente-Servidor</th>
+                        <th>Microservicios</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Complejidad</td>
+                        <td>Baja (inicio)</td>
+                        <td>Media</td>
+                        <td>Media</td>
+                        <td>Alta</td>
+                    </tr>
+                    <tr>
+                        <td>Escalabilidad</td>
+                        <td>Limitada</td>
+                        <td>Moderada</td>
+                        <td>Buena</td>
+                        <td>Excelente</td>
+                    </tr>
+                    <tr>
+                        <td>Mantenibilidad</td>
+                        <td>Pobre (a largo plazo)</td>
+                        <td>Buena</td>
+                        <td>Buena</td>
+                        <td>Excelente</td>
+                    </tr>
+                    <tr>
+                        <td>Facilidad Despliegue</td>
+                        <td>Sencilla</td>
+                        <td>Sencilla</td>
+                        <td>Moderada</td>
+                        <td>Compleja</td>
+                    </tr>
+                    <tr>
+                        <td>Transacciones</td>
+                        <td>Nativas ACID</td>
+                        <td>ACID</td>
+                        <td>ACID</td>
+                        <td>Distribuidas</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Conclusión: Cuándo Conviene Cada Estilo</h2>
+            <p><strong>Monolítico:</strong> Ideal para proyectos pequeños y startups que buscan validar rápidamente su producto.</p>
+            <p><strong>Capas:</strong> Perfecto para aplicaciones medianas con equipo reducido que requieren una estructura clara.</p>
+            <p><strong>Cliente-Servidor:</strong> Apropiado para aplicaciones web tradicionales donde hay separación clara entre frontend y backend.</p>
+            <p><strong>Microservicios:</strong> Esencial para grandes aplicaciones empresariales con múltiples equipos, requisitos de escalabilidad independiente y sistemas complejos.</p>
+            <p>La elección del estilo arquitectónico debe basarse en los requisitos del negocio, el tamaño del equipo, la escala esperada y la complejidad del dominio del problema.</p>
+
+            <a href="../index.html" class="back-link">← Volver al inicio</a>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Harold Hernan Gonzalez Vargas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

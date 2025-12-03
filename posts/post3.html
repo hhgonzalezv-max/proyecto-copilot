@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrones Arquitectónicos Modernos - Blog Técnico</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Blog Técnico de Arquitectura de Software</h1>
+            <p class="author">Por: Harold Hernan Gonzalez Vargas</p>
+            <nav>
+                <ul>
+                    <li><a href="../index.html">Inicio</a></li>
+                    <li><a href="post1.html">Post 1</a></li>
+                    <li><a href="post2.html">Post 2</a></li>
+                    <li><a href="post3.html">Post 3</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <article class="post-content">
+            <a href="../index.html" class="back-link">← Volver al inicio</a>
+            
+            <h1>Patrones Arquitectónicos Modernos</h1>
+            <p class="date">2 de diciembre de 2025</p>
+
+            <h2>Definición de Patrón Arquitectónico</h2>
+            <p>Un patrón arquitectónico es una solución reutilizable y probada para resolver problemas comunes en la arquitectura de software. Los patrones arquitectónicos proporcionan un enfoque estandarizado que ha sido validado en múltiples contextos y proyectos. A diferencia de los estilos arquitectónicos que definen la estructura general, los patrones son soluciones específicas para problemas particulares.</p>
+
+            <h2>Patrón Clean Architecture</h2>
+
+            <h3>Definición y Principios</h3>
+            <p>Clean Architecture, propuesta por Robert C. Martin, es un enfoque que organiza el código en capas concéntricas con el objetivo de crear sistemas independientes del framework, testables, independientes de la UI, independientes de la base de datos e independientes de cualquier agencia externa.</p>
+
+            <h3>Capas de Clean Architecture</h3>
+            <ul>
+                <li><strong>Entities:</strong> Objetos de negocio con mayor nivel de abstracción. Contienen lógica de negocio crítica.</li>
+                <li><strong>Use Cases:</strong> Implementan las reglas específicas de la aplicación. Orquestar el flujo de datos hacia y desde las entidades.</li>
+                <li><strong>Interface Adapters:</strong> Convierte datos en el formato más conveniente para los Use Cases. Incluye Controllers, Presentadores y Gateways.</li>
+                <li><strong>Frameworks & Drivers:</strong> Capa más externa que contiene frameworks, herramientas y detalles de implementación (base de datos, web, dispositivos).</li>
+            </ul>
+
+            <h3>Propósito</h3>
+            <p>El propósito principal es crear una arquitectura que sea:</p>
+            <ul>
+                <li><strong>Independiente de frameworks:</strong> La arquitectura no depende de librerías externas.</li>
+                <li><strong>Testeable:</strong> Las reglas de negocio pueden probarse sin UI, base de datos o frameworks.</li>
+                <li><strong>Independiente de la UI:</strong> La UI puede cambiar sin afectar el resto del sistema.</li>
+                <li><strong>Independiente de la base de datos:</strong> Se puede cambiar la estrategia de persistencia.</li>
+                <li><strong>Independiente de detalles de implementación:</strong> Las reglas de negocio están aisladas.</li>
+            </ul>
+
+            <h2>Arquitectura Hexagonal (Puertos y Adaptadores)</h2>
+
+            <h3>Concepto</h3>
+            <p>La Arquitectura Hexagonal, también conocida como Puertos y Adaptadores, fue propuesta por Alistair Cockburn. El objetivo es crear un sistema donde el core de la lógica de negocio esté completamente desacoplado de las dependencias externas.</p>
+
+            <h3>Componentes Principales</h3>
+            <ul>
+                <li><strong>Hexágono (Core):</strong> Contiene la lógica de negocio pura, independiente de cualquier detalle de implementación.</li>
+                <li><strong>Puertos:</strong> Interfaces que definen cómo interactúa el hexágono con el exterior. Pueden ser puertos de entrada (controllers) o salida (repositorios, servicios externos).</li>
+                <li><strong>Adaptadores:</strong> Implementaciones concretas que conectan los puertos con tecnologías específicas (REST, bases de datos, colas de mensajes).</li>
+            </ul>
+
+            <h3>Ventajas</h3>
+            <ul>
+                <li>Aislamiento completo de la lógica de negocio.</li>
+                <li>Fácil de testear (mocking de adaptadores).</li>
+                <li>Independencia de tecnologías externas.</li>
+                <li>Claridad en las dependencias.</li>
+            </ul>
+
+            <h3>Desventajas</h3>
+            <ul>
+                <li>Requiere más código boilerplate.</li>
+                <li>Curva de aprendizaje inicial.</li>
+                <li>Puede ser excesiva para aplicaciones simples.</li>
+            </ul>
+
+            <h2>Patrón CQRS (Command Query Responsibility Segregation)</h2>
+
+            <h3>Concepto</h3>
+            <p>CQRS es un patrón que separa las operaciones de lectura (Queries) de las operaciones de escritura (Commands). Este patrón es particularmente útil en sistemas complejos con requisitos de rendimiento diferentes para lecturas y escrituras.</p>
+
+            <h3>Componentes</h3>
+            <ul>
+                <li><strong>Commands:</strong> Operaciones que modifican el estado del sistema (crear, actualizar, eliminar).</li>
+                <li><strong>Queries:</strong> Operaciones que leen datos sin modificar el estado.</li>
+                <li><strong>Event Sourcing:</strong> Frecuentemente usado con CQRS, almacena los cambios como eventos.</li>
+            </ul>
+
+            <h3>Ventajas</h3>
+            <ul>
+                <li>Optimización independiente de lecturas y escrituras.</li>
+                <li>Escalabilidad mejorada (es común tener más lecturas que escrituras).</li>
+                <li>Modelo de datos optimizado para cada operación.</li>
+                <li>Mejor auditoría y rastreo de cambios.</li>
+            </ul>
+
+            <h3>Desventajas</h3>
+            <ul>
+                <li>Complejidad aumentada.</li>
+                <li>Consistencia eventual (no inmediata).</li>
+                <li>Requiere manejo de sincronización entre modelos.</li>
+                <li>Curva de aprendizaje pronunciada.</li>
+            </ul>
+
+            <h2>Comparación de los Tres Patrones</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Característica</th>
+                        <th>Clean Architecture</th>
+                        <th>Hexagonal</th>
+                        <th>CQRS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Complejidad</td>
+                        <td>Media</td>
+                        <td>Media</td>
+                        <td>Alta</td>
+                    </tr>
+                    <tr>
+                        <td>Testabilidad</td>
+                        <td>Excelente</td>
+                        <td>Excelente</td>
+                        <td>Buena</td>
+                    </tr>
+                    <tr>
+                        <td>Escalabilidad</td>
+                        <td>Buena</td>
+                        <td>Buena</td>
+                        <td>Excelente</td>
+                    </tr>
+                    <tr>
+                        <td>Independencia de Tecnología</td>
+                        <td>Alta</td>
+                        <td>Alta</td>
+                        <td>Media</td>
+                    </tr>
+                    <tr>
+                        <td>Mantenibilidad</td>
+                        <td>Excelente</td>
+                        <td>Excelente</td>
+                        <td>Buena</td>
+                    </tr>
+                    <tr>
+                        <td>Curva de Aprendizaje</td>
+                        <td>Media</td>
+                        <td>Media</td>
+                        <td>Alta</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2>Ejemplos de Aplicación en Proyectos Modernos</h2>
+
+            <h3>Clean Architecture</h3>
+            <p>Se utiliza ampliamente en proyectos empresariales donde la mantenibilidad a largo plazo es crítica. Frameworks como Spring Boot en Java y ASP.NET Core implementan principios de Clean Architecture. Proyectos que requieren pruebas exhaustivas y cambios frecuentes se benefician enormemente de este patrón.</p>
+
+            <h3>Hexagonal</h3>
+            <p>Popular en desarrollo de microservicios y aplicaciones que necesitan cambiar frecuentemente de tecnología. Empresas como Amazon y Google utilizan principios de arquitectura hexagonal en sus servicios internos. Es especialmente útil cuando se necesita cambiar proveedores o integraciones externas.</p>
+
+            <h3>CQRS</h3>
+            <p>Se implementa en sistemas de alto rendimiento y alta concurrencia. Plataformas como Axon Framework en Java y MediatR en .NET facilitan la implementación de CQRS. Se usa en aplicaciones financieras, sistemas de e-commerce con alto volumen de transacciones y plataformas de análisis en tiempo real.</p>
+
+            <h2>Conclusión General: Comparando los Tres Patrones</h2>
+            <p><strong>Clean Architecture</strong> es ideal cuando buscas un equilibrio entre simplicidad y robustez. Es excelente para proyectos que necesitan ser mantenibles a largo plazo y altamente testables.</p>
+            <p><strong>Arquitectura Hexagonal</strong> es perfecta cuando necesitas máxima independencia de tecnologías externas y facilidad para cambiar implementaciones. Es especialmente valiosa en microservicios y sistemas modulares.</p>
+            <p><strong>CQRS</strong> debe ser considerado cuando tienes requisitos de rendimiento diferenciados entre lecturas y escrituras, o cuando necesitas un modelo de datos optimizado para operaciones específicas. Sin embargo, agrega complejidad significativa.</p>
+            <p>En conclusión, no existe un "mejor" patrón arquitectónico de forma absoluta. La elección debe estar basada en:</p>
+            <ul>
+                <li>Los requisitos específicos del proyecto.</li>
+                <li>El tamaño y experiencia del equipo de desarrollo.</li>
+                <li>La escala esperada del sistema.</li>
+                <li>Los requisitos de rendimiento y escalabilidad.</li>
+                <li>La necesidad de cambios frecuentes.</li>
+            </ul>
+            <p>Un arquitecto de software experimentado evaluará todos estos factores para elegir el patrón más apropiado para cada situación particular.</p>
+
+            <a href="../index.html" class="back-link">← Volver al inicio</a>
+        </article>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Harold Hernan Gonzalez Vargas. Todos los derechos reservados.</p>
+    </footer>
+
+    <script src="../js/script.js"></script>
+</body>
+</html>

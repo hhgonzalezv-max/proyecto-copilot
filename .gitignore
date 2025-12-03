@@ -1,0 +1,52 @@
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores de código
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.sublime-project
+.sublime-workspace
+
+# Node modules (si utilizas Node.js)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Dependencias de Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+env/
+
+# Archivos locales
+.env
+.env.local
+config.local.js
+
+# Archivos de caché
+.cache/
+*.cache
+
+# Logs
+*.log
+logs/
+
+# Archivos temporales
+*.tmp
+temp/
+
+# Compilados
+dist/
+build/
+
+# IDE específicos
+*.iml
+.classpath
+.project
+.settings/
